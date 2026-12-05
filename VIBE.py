@@ -35,7 +35,7 @@ class Student:
 
 def get_test_score(test_number):
     while True:
-        score_text = input(f"Enter test score {test_number} (0-100): ").strip()
+        score_text = input(f"Enter Test {test_number} score: ").strip()
         try:
             score = float(score_text)
         except ValueError:
@@ -48,6 +48,10 @@ def get_test_score(test_number):
 
 
 def add_student(students):
+    print("=" * 60)
+    print("ADD NEW STUDENT")
+    print("=" * 60)
+
     name = input("Enter student name: ").strip()
     student_id = input("Enter student ID: ").strip()
 
@@ -62,8 +66,11 @@ def add_student(students):
         return
 
     scores = [get_test_score(number) for number in range(1, 4)]
-    students.append(Student(name, student_id, *scores))
-    print("Student record added.")
+    student = Student(name, student_id, *scores)
+    students.append(student)
+    print()
+    print(f"✓ Added student: {student.name} (ID: {student.id})")
+    print(f"  Average: {student.average:.2f} | Grade: {student.grade}")
 
 
 def view_student_record(students):
