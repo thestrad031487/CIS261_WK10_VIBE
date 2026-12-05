@@ -135,7 +135,7 @@ def display_class_statistics(students):
     print(f"Highest Average: {highest_average:.2f} ({highest_names})")
     print(f"Lowest Average: {lowest_average:.2f} ({lowest_names})")
     print(f"Class Average: {calculate_average(averages):.2f}")
-    print("Grade Distribution")
+    print("\nGrade Distribution:")
     for grade in ("A", "B", "C", "D", "F"):
         count = sum(student.grade == grade for student in students)
         if count:
@@ -201,7 +201,10 @@ def save_students(students, filename=DATA_FILE):
 
 
 def read_menu_choice():
-    choice = input("Choose an option (type ESC to exit): ").strip()
+    try:
+        choice = input("Choose an option (type ESC to exit): ").strip()
+    except EOFError:
+        return "\x1b"
     if choice.casefold() == "esc" or choice == "\x1b":
         return "\x1b"
     return choice
