@@ -132,9 +132,9 @@ def display_class_statistics(students):
     lowest_names = ", ".join(
         student.name for student in students if student.average == lowest_average
     )
+    print(f"Class Average: {calculate_average(averages):.2f}")
     print(f"Highest Average: {highest_average:.2f} ({highest_names})")
     print(f"Lowest Average: {lowest_average:.2f} ({lowest_names})")
-    print(f"Class Average: {calculate_average(averages):.2f}")
     print("\nGrade Distribution:")
     for grade in ("A", "B", "C", "D", "F"):
         count = sum(student.grade == grade for student in students)
