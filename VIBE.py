@@ -114,10 +114,27 @@ def display_class_statistics(students):
         print("Class statistics are unavailable because there are no student records.")
         return
 
+    print("=" * 60)
+    print("CLASS STATISTICS")
+    print("=" * 60)
+
     averages = [student.average for student in students]
-    print(f"Highest average: {max(averages):.2f}")
-    print(f"Lowest average: {min(averages):.2f}")
-    print(f"Class average: {calculate_average(averages):.2f}")
+    highest_average = max(averages)
+    lowest_average = min(averages)
+    highest_names = ", ".join(
+        student.name for student in students if student.average == highest_average
+    )
+    lowest_names = ", ".join(
+        student.name for student in students if student.average == lowest_average
+    )
+    print(f"Highest Average: {highest_average:.2f} ({highest_names})")
+    print(f"Lowest Average: {lowest_average:.2f} ({lowest_names})")
+    print(f"Class Average: {calculate_average(averages):.2f}")
+    print("Grade Distribution")
+    for grade in ("A", "B", "C", "D", "F"):
+        count = sum(student.grade == grade for student in students)
+        if count:
+            print(f"  {grade}: {count} student(s)")
 
 
 def search_student(students):
