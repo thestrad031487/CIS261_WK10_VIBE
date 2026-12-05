@@ -3,8 +3,6 @@
 #WK10 VIBE Coding
 
 import math
-import os
-import sys
 
 
 DATA_FILE = "student_grades.txt"
@@ -196,42 +194,10 @@ def save_students(students, filename=DATA_FILE):
 
 
 def read_menu_choice():
-    print("Choose an option (press ESC to exit): ", end="", flush=True)
-    if not sys.stdin.isatty():
-        try:
-            return input().strip()
-        except EOFError:
-            return "\x1b"
-
-    if os.name == "nt":
-        import msvcrt
-
-        key = msvcrt.getwch()
-        if key in ("\x00", "\xe0"):
-            msvcrt.getwch()
-            return ""
-    else:
-        import termios
-        import tty
-
-        file_descriptor = sys.stdin.fileno()
-        previous_settings = termios.tcgetattr(file_descriptor)
-        try:
-            tty.setraw(file_descriptor)
-            key = os.read(file_descriptor, 1).decode(errors="ignore")
-            if key == "\x1b":
-                import select
-                # Arrow/function keys send ESC plus more bytes; a real ESC press sends only ESC.
-                if select.select([file_descriptor], [], [], 0.05)[0]:
-                    os.read(file_descriptor, 32)
-                    return ""
-        finally:
-            termios.tcsetattr(
-                file_descriptor, termios.TCSADRAIN, previous_settings
-            )
-
-    print("ESC" if key == "\x1b" else key)
-    return key.strip()
+    choice = input("Choose an option (type ESC to exit): ").strip()
+    if choice.casefold() == "esc" or choice == "\x1b":
+        return "\x1b"
+    return choice
 
 
 def main():
@@ -266,7 +232,7 @@ def main():
         elif choice == "6":
             save_students(students)
         else:
-            print("Please choose a number from 1 to 6, or press ESC to exit.")
+            print("Please choose a number from 1 to 6, or type ESC to exit.")
 
 
 if __name__ == "__main__":
